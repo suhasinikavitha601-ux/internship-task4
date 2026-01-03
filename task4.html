@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz App</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #2196F3;
+      color: white;
+      text-align: center;
+      padding-top: 40px;
+    }
+
+    .box {
+      background: #1976D2;
+      width: 300px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 8px;
+      margin: 8px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <h2>🧠 Quiz App</h2>
+
+  <!-- Home Screen -->
+  <div id="home">
+    <button onclick="startQuiz()">Start Quiz</button>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quiz" style="display:none;">
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <button onclick="nextQuestion()">Next</button>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="result" style="display:none;">
+    <h3>Result</h3>
+    <p id="score"></p>
+    <button onclick="restart()">Restart</button>
+  </div>
+
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "HTML stands for?",
+      options: [
+        "Hyper Text Markup Language",
+        "High Text Machine Language",
+        "Hyperlinks Text Language"
+      ],
+      answer: 0
+    },
+    {
+      q: "CSS is used for?",
+      options: ["Logic", "Styling", "Database"],
+      answer: 1
+    },
+    {
+      q: "JavaScript is used for?",
+      options: ["Structure", "Styling", "Logic"],
+      answer: 2
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+
+  function startQuiz() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("quiz").style.display = "block";
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const q = questions[current];
+    document.getElementById("question").innerText = q.q;
+
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.className = "option";
+      btn.onclick = () => checkAnswer(i);
+      optionsDiv.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected) {
+    if (selected === questions[current].answer) {
+      alert("Correct ✅");
+      score++;
+    } else {
+      alert("Wrong ❌");
+    }
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current < questions.length) {
+      loadQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function showResult() {
+    document.getElementById("quiz").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("score").innerText =
+      "Your Score: " + score + " / " + questions.length;
+  }
+
+  function restart() {
+    current = 0;
+    score = 0;
+    document.getElementById("result").style.display = "none";
+    document.getElementById("home").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
